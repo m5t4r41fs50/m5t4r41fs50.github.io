@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>局部特写_微距摄影技巧_细节视觉叙事</title>
+<meta name="description" content="局部特写工作室专注微距摄影与细节视觉叙事，提供产品局部特写拍摄、质感呈现、光影布光方案与商业视觉内容创作服务。">
+<meta name="keywords" content="局部特写,微距摄影,细节摄影,产品特写,质感拍摄">
+<meta name="author" content="局部特写工作室">
+<meta property="og:title" content="局部特写_微距摄影技巧_细节视觉叙事">
+<meta property="og:description" content="局部特写工作室专注微距摄影与细节视觉叙事，提供产品局部特写拍摄、质感呈现与光影布光方案。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-deep:#12463b;
+  --brand-soft:#dff0e9;
+  --accent:#e08a3c;
+  --accent-soft:#fbe9d7;
+  --ink:#1c2b28;
+  --ink-2:#4a5f5a;
+  --line:#d5e3de;
+  --bg:#f4f9f7;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,70,59,.09);
+  --shadow-hover:0 18px 44px rgba(18,70,59,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);outline:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,2.6vw + 1rem,2.9rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,1.6vw + 1rem,2rem)}
+h3{font-size:clamp(1.05rem,1vw + .8rem,1.3rem)}
+p{margin:0 0 1em}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1.2em;z-index:999;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,249,247,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.18rem;letter-spacing:1px;color:var(--brand-deep);
+}
+.logo .dot{
+  width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--accent),var(--brand));
+  box-shadow:0 0 0 4px rgba(223,240,233,.9);
+  flex:none;
+}
+.nav-desktop{display:flex;gap:1.4rem;align-items:center}
+.nav-desktop a{
+  position:relative;font-size:.95rem;font-weight:600;color:var(--ink-2);
+  padding:.25rem 0;transition:color .25s;
+}
+.nav-desktop a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--accent);transition:width .28s ease;border-radius:2px;
+}
+.nav-desktop a:hover::after,.nav-desktop a:focus-visible::after{width:100%}
+.nav-desktop a:hover,.nav-desktop a:focus-visible{color:var(--brand-deep)}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .7rem;cursor:pointer;
+  flex-direction:column;gap:4px;
+}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--brand-deep);border-radius:2px;transition:.3s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-mobile{display:none;border-top:1px solid var(--line);background:var(--card)}
+.nav-mobile.open{display:block}
+.nav-mobile a{
+  display:block;padding:.85rem 5vw;border-bottom:1px solid var(--line);
+  font-weight:600;color:var(--ink-2);
+}
+.nav-mobile a:hover{background:var(--brand-soft);color:var(--brand-deep)}
+@media (max-width:820px){
+  .nav-desktop{display:none}
+  .nav-toggle{display:flex}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 460px at 82% -10%,rgba(224,138,60,.20),transparent 62%),
+    radial-gradient(900px 480px at 8% 110%,rgba(31,111,92,.22),transparent 60%),
+    linear-gradient(160deg,#eaf5f0,#f6fbf9 55%,#fdf3e7);
+  padding:clamp(2.6rem,6vw,5.2rem) 0 clamp(2.2rem,5vw,4.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;font-weight:700;letter-spacing:2px;
+  color:var(--brand-deep);background:var(--brand-soft);
+  padding:.35rem .9rem;border-radius:100px;margin-bottom:1.1rem;
+}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero p.lead{font-size:clamp(1rem,.5vw + .9rem,1.12rem);color:var(--ink-2);max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:100px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit;
+}
+.btn-primary{background:var(--brand-deep);color:#fff;box-shadow:0 8px 22px rgba(18,70,59,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:var(--card);color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-figure{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-hover)}
+.hero-figure img{aspect-ratio:4/3.4;object-fit:cover;transition:transform .8s ease}
+.hero-figure:hover img{transform:scale(1.045)}
+.hero-badge{
+  position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);
+  border-radius:12px;padding:.5rem .85rem;font-size:.78rem;font-weight:700;color:var(--brand-deep);
+  box-shadow:0 6px 18px rgba(0,0,0,.14);
+}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:clamp(2rem,4vw,3.2rem);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1rem;box-shadow:var(--shadow);
+}
+.stat{text-align:center}
+.stat b{display:block;font-size:clamp(1.3rem,2vw,1.75rem);color:var(--brand-deep);letter-spacing:.5px}
+.stat span{font-size:.82rem;color:var(--ink-2)}
+@media (max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Section base ---------- */
+section{padding:clamp(2.6rem,6vw,4.8rem) 0}
+.section-head{max-width:44em;margin-bottom:2.2rem}
+.section-head .kicker{
+  font-size:.8rem;font-weight:800;letter-spacing:2.5px;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:.5rem;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.alt{background:linear-gradient(180deg,#ffffff,#f2f8f5)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+@media (max-width:960px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bcd9d0}
+.card img{aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+.card:hover img{transform:scale(1.06)}
+.card-body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;flex:1}
+.tag{
+  align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:1px;
+  color:var(--brand-deep);background:var(--brand-soft);
+  padding:.2rem .65rem;border-radius:100px;margin-bottom:.7rem;
+}
+.tag.warm{color:#8a4c14;background:var(--accent-soft)}
+.card h3{margin-bottom:.45rem}
+.card h3 a{color:var(--ink)}
+.card h3 a:hover{color:var(--brand)}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:1rem}
+.card-meta{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+  font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.85rem;
+}
+.card-actions{display:flex;gap:.5rem}
+.icon-btn{
+  background:var(--bg);border:1px solid var(--line);border-radius:100px;
+  font-size:.78rem;font-weight:700;color:var(--ink-2);
+  padding:.3rem .7rem;cursor:pointer;transition:.22s;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.icon-btn:hover,.icon-btn:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.icon-btn.active{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+.icon-btn.active-like{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---------- Filter bar ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem;align-items:center}
+.filter-bar .chip{
+  border:1px solid var(--line);background:var(--card);border-radius:100px;
+  padding:.42rem 1.05rem;font-size:.88rem;font-weight:700;color:var(--ink-2);
+  cursor:pointer;transition:.22s;font-family:inherit;
+}
+.filter-bar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.filter-bar .chip.active{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.search-wrap{display:flex;gap:.5rem;margin-left:auto}
+.search-wrap input{
+  font-family:inherit;font-size:.9rem;padding:.5rem .95rem;border-radius:100px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0;width:210px;
+}
+.search-wrap input:focus{outline:2px solid var(--brand);outline-offset:1px}
+@media (max-width:640px){.search-wrap{width:100%;margin-left:0}.search-wrap input{width:100%}}
+
+/* ---------- Feature / split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,4vw,3.6rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.split figure{margin:0;overflow:hidden;border-radius:var(--radius)}
+.split figure:hover img{transform:scale(1.04)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.8rem;margin-bottom:.7rem;color:var(--ink-2)}
+.check-list li::before{
+  content:"✦";position:absolute;left:0;top:0;color:var(--accent);font-size:.95rem;
+}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+
+/* ---------- Timeline / process ---------- */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.25rem;position:relative;box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.7rem;font-weight:800;color:var(--brand-soft);
+  display:block;line-height:1;margin-bottom:.6rem;letter-spacing:1px;
+}
+.step h3{font-size:1.02rem;color:var(--brand-deep)}
+.step p{font-size:.9rem;color:var(--ink-2);margin-bottom:0}
+@media (max-width:960px){.timeline{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.timeline{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.8rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;
+  padding:1rem 2.8rem 1rem 1.15rem;position:relative;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  font-size:1.35rem;color:var(--brand);font-weight:400;transition:transform .3s;
+}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg);color:var(--accent)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.15rem 1.05rem;margin:0;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{max-height:340px}
+.faq-q:hover{background:var(--brand-soft)}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:
+    radial-gradient(700px 300px at 85% 10%,rgba(224,138,60,.30),transparent 60%),
+    linear-gradient(130deg,var(--brand-deep),#1d5f50 60%,#236b58);
+  color:#eaf6f1;border-radius:22px;padding:clamp(2rem,5vw,3.4rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;
+  box-shadow:0 22px 50px rgba(18,70,59,.30);
+}
+.cta h2{color:#fff;margin-bottom:.6rem}
+.cta p{color:#c9e6dc;margin-bottom:0}
+.cta .btn-primary{background:var(--accent);box-shadow:0 10px 26px rgba(224,138,60,.42)}
+.cta .btn-primary:hover,.cta .btn-primary:focus-visible{background:#f0a05a;color:var(--brand-deep)}
+.cta .btn-ghost{background:transparent;color:#eaf6f1;border-color:rgba(234,246,241,.45)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+@media (max-width:780px){.cta{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background:#0f332b;color:#b9d6cd;padding:clamp(2.4rem,5vw,3.6rem) 0 1.5rem;
+  font-size:.9rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem;letter-spacing:.5px}
+.site-footer a{color:#b9d6cd}
+.site-footer a:hover{color:var(--accent)}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.45rem}
+.footer-logo{display:flex;align-items:center;gap:.55rem;font-weight:800;color:#fff;font-size:1.1rem;margin-bottom:.7rem}
+.footer-logo .dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--accent),var(--brand));flex:none}
+.copyright{
+  border-top:1px solid rgba(185,214,205,.22);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;
+}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---------- Toast & Modal ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.3rem;border-radius:100px;
+  font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.35s;z-index:300;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,32,27,.55);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:1rem;z-index:400;
+}
+.modal-mask.open{display:flex}
+.modal{
+  background:var(--card);border-radius:18px;padding:1.8rem 1.7rem;max-width:440px;width:100%;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);animation:pop .3s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin-bottom:.5rem;color:var(--brand-deep)}
+.modal p{color:var(--ink-2);font-size:.94rem}
+.modal .btn{margin-top:.4rem}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--brand-deep);
+  font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);z-index:200;
+  display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
+  transition:.3s;font-family:inherit;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+
+/* focus visible global */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--brand-soft);color:var(--brand-deep)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="局部特写工作室首页">
+      <span class="dot" aria-hidden="true"></span>局部特写
+    </a>
+    <nav class="nav-desktop" aria-label="主导航">
+      <a href="#shots">作品档案</a>
+      <a href="#craft">技法宝典</a>
+      <a href="#process">协作流程</a>
+      <a href="#insight">观察笔记</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">联络我们</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="navMobile" aria-label="移动端导航">
+    <a href="#shots">作品档案</a>
+    <a href="#craft">技法宝典</a>
+    <a href="#process">协作流程</a>
+    <a href="#insight">观察笔记</a>
+    <a href="#faq">常见问答</a>
+    <a href="#contact">联络我们</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">微观视角 · 细节叙事</span>
+          <h1 id="hero-title">局部特写：让被忽略的细节成为视觉主角</h1>
+          <p class="lead">局部特写不是把镜头凑近，而是把观看的方式重新校准。我们以微距镜头、侧逆光与极浅景深，记录材质纹理、工艺接缝与时间留下的痕迹，让一枚齿轮、一段织纹、一滴水痕都拥有独立的叙事重量。工作室自 2016 年起专注细节摄影，服务产品、工艺、艺术与自然四大方向。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shots">浏览作品档案 →</a>
+            <a class="btn btn-ghost" href="#craft">了解拍摄技法</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="微距镜头下的相机机械快门局部特写，金属纹理清晰可见" loading="eager">
+          <figcaption class="hero-badge">微距 · 100mm · f/2.8 侧逆光</figcaption>
+        </figure>
+      </div>
+      <div class="stats" role="list" aria-label="工作室数据">
+        <div class="stat" role="listitem"><b>1,860+</b><span>细节作品档案</span></div>
+        <div class="stat" role="listitem"><b>24 万</b><span>单张最大细节像素</span></div>
+        <div class="stat" role="listitem"><b>9 年</b><span>微距拍摄经验</span></div>
+        <div class="stat" role="listitem"><b>96%</b><span>客户二次合作率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品档案 -->
+  <section id="shots" aria-labelledby="shots-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Selected Close-ups</span>
+        <h2 id="shots-title">作品档案：六组值得放大的局部特写</h2>
+        <p>每一组局部特写都对应一次具体的观察任务——有人想看清木纹的年轮，有人想证明一道焊缝的均匀度，也有人只是想让一片叶脉被更多人看见。以下按题材筛选，也可直接搜索关键词。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="作品筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="product">产品细节</button>
+        <button class="chip" data-cat="craft">工艺质感</button>
+        <button class="chip" data-cat="nature">自然微观</button>
+        <button class="chip" data-cat="art">艺术材质</button>
+        <div class="search-wrap">
+          <input type="search" id="shotSearch" placeholder="搜索作品关键词…" aria-label="搜索作品">
+        </div>
+      </div>
+
+      <div class="grid-3" id="shotGrid">
+        <article class="card" data-cat="product" data-title="机械腕表齿轮 微距 产品细节">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="腕表机芯齿轮的局部特写，金属齿面反光细密" loading="lazy">
+          <div class="card-body">
+            <span class="tag">产品细节</span>
+            <h3>机芯齿轮：0.2 毫米的秩序</h3>
+            <p>在 5 倍放大下，擒纵轮的齿形与打磨纹路清晰可辨。局部特写在这里承担品质证明的角色，让看不见的机械结构成为可被信任的语言。</p>
+            <div class="card-meta">
+              <span>微距 5× ／ 环形补光</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">128</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="craft" data-title="手工皮革 缝线 工艺质感">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80" alt="手工皮革边缘缝线的局部特写，线迹与皮面纹理对比明显" loading="lazy">
+          <div class="card-body">
+            <span class="tag warm">工艺质感</span>
+            <h3>手缝皮革：一针一线的呼吸</h3>
+            <p>侧逆光掠过皮面，把纤维的起伏与蜡线的光泽一同交代出来。局部特写的价值，在于让手作的节奏被肉眼重新感知。</p>
+            <div class="card-meta">
+              <span>60mm 微距 ／ 侧逆光</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">96</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="nature" data-title="叶脉 露水 自然微观">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="清晨叶片上的露水与叶脉局部特写，光线穿透形成透亮边缘" loading="lazy">
+          <div class="card-body">
+            <span class="tag">自然微观</span>
+            <h3>叶脉与露水：清晨的分形</h3>
+            <p>当镜头贴近到 10 厘米之内，叶脉的分支结构显露出近乎数学的规律。局部特写把自然界的分形之美从背景里提出来。</p>
+            <div class="card-meta">
+              <span>100mm 微距 ／ 自然光</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">215</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="art" data-title="陶瓷釉面 开片 艺术材质">
+          <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=800&q=80" alt="陶瓷釉面开片裂纹的局部特写，釉色层叠有细微反光" loading="lazy">
+          <div class="card-body">
+            <span class="tag warm">艺术材质</span>
+            <h3>釉面开片：窑火写下的地图</h3>
+            <p>开片是不受控的，却因此珍贵。局部特写放大每一道冰裂纹的走向，让一次烧成的偶然变成可以反复观看的必然。</p>
+            <div class="card-meta">
+              <span>90mm ／ 柔光箱</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">173</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="product" data-title="耳机金属网罩 产品细节">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="耳机金属网罩的局部特写，细密孔洞排列整齐" loading="lazy">
+          <div class="card-body">
+            <span class="tag">产品细节</span>
+            <h3>金属网罩：排列的密度</h3>
+            <p>规则的孔洞阵列在局部特写中呈现出节奏感。对于工业产品而言，这种细节往往比整机外观更能说明制造精度。</p>
+            <div class="card-meta">
+              <span>65mm ／ 偏振压反光</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">84</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="craft" data-title="木纹 年轮 工艺质感">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="木板表面木纹与年轮的局部特写，纹理走向自然" loading="lazy">
+          <div class="card-body">
+            <span class="tag warm">工艺质感</span>
+            <h3>木纹年轮：时间的等高线</h3>
+            <p>一块老木头的局部特写，读起来像地形图。年轮的疏密记录着生长季的丰歉，这是任何文字描述都无法替代的信息。</p>
+            <div class="card-meta">
+              <span>50mm ／ 掠射光</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">♥ <span class="num">109</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="emptyTip" style="display:none;color:var(--ink-2);text-align:center;padding:1.5rem 0;">没有匹配的局部特写作品，换个关键词试试吧。</p>
+    </div>
+  </section>
+
+  <!-- 技法宝典 -->
+  <section id="craft" class="alt" aria-labelledby="craft-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Close-up Craft</span>
+        <h2 id="craft-title">技法宝典：把局部特写拍清楚的四个关键</h2>
+        <p>局部特写的难点不在放大，而在「放大之后依然有条理」。以下四点是我们在长期拍摄中反复验证的做法，也是每一次现场布光与构图的基本顺序。</p>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=900&q=80" alt="微距摄影布光现场，柔光板与小灯照亮被摄物体局部" loading="lazy">
+        </figure>
+        <div>
+          <ul class="check-list">
+            <li><strong>先定主体，再定放大倍率。</strong>局部特写最忌满画面都是细节却没有重点。先回答「这一张要证明什么」，再决定 1:1 还是 2:1。</li>
+            <li><strong>光线要给出方向。</strong>正面平光会让纹理变平，掠射光与侧逆光才能把凹凸拉出来。拍织物与皮面时，光源角度常常比光圈更影响结果。</li>
+            <li><strong>景深是取舍，不是全要。</strong>微距下景深极浅，与其硬压小光圈导致衍射发虚，不如接受虚化，用焦点位置引导视线。</li>
+            <li><strong>稳定性决定上限。</strong>三脚架、快门线、甚至地面震动都会影响局部特写的锐度，该慢的时候必须慢下来。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:2.2rem">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">器材</span>
+            <h3>微距镜头的选择</h3>
+            <p>50–60mm 适合桌面产品与静物，工作距离短、轻便；90–105mm 适合需要更多布光空间与更平实透视的题材；超过 2 倍放大时，反接镜头与显微物镜会更高效。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">布光</span>
+            <h3>三灯位的细节布光</h3>
+            <p>主光定方向，辅光补阴影，轮廓光把主体从背景里剥离。局部特写中常用小型柔光板靠近主体，让高光过渡柔和，同时保留材质本身的颗粒感。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">后期</span>
+            <h3>细节的合理锐化</h3>
+            <p>微距素材锐度高，过度锐化会放大噪点与色差。建议先做局部降噪，再用蒙版只对焦平面锐化，最后控制高光溢出，保留材质的自然过渡。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 协作流程 -->
+  <section id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">How We Work</span>
+        <h2 id="process-title">协作流程：一次局部特写拍摄的四个阶段</h2>
+        <p>从沟通到交付，我们尽量把不确定的环节前置。你只需要说清楚「想让人看见什么」，剩下的放大倍率、光线角度与焦点位置，由我们一起在取景器里确认。</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <h3>需求与观察清单</h3>
+          <p>确认拍摄对象与核心细节，列出必须交代的纹理、结构与工艺点，形成一张可执行的观察清单。</p>
+        </div>
+        <div class="step">
+          <h3>试拍与布光</h3>
+          <p>先用少量样片验证光线方向与放大倍率，确定焦点位置，避免正式拍摄时反复调整。</p>
+        </div>
+        <div class="step">
+          <h3>正式拍摄</h3>
+          <p>按清单逐项完成，每一组局部特写保留多档焦点与光圈以便后期选择，重要细节做焦点堆栈。</p>
+        </div>
+        <div class="step">
+          <h3>筛选与交付</h3>
+          <p>输出高分辨率成片与适配网页、电商、印刷的多个尺寸版本，并附上每张局部特写的说明文字。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观察笔记 -->
+  <section id="insight" class="alt" aria-labelledby="insight-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Notes on Details</span>
+        <h2 id="insight-title">观察笔记：关于局部特写的三段思考</h2>
+        <p>拍摄之外，我们也记录观看本身。以下是来自工作现场的笔记，谈的都是局部特写如何改变我们对事物的理解。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80" alt="桌面静物局部特写，器皿边缘的高光与阴影过渡柔和" loading="lazy">
+          <div class="card-body">
+            <span class="tag">视角</span>
+            <h3>靠近一步，问题就变了</h3>
+            <p>当你把镜头贴近到足以看清接缝，原本「挺好」的评价往往会变成一句具体的追问：这道缝为什么在这里收口？局部特写的真正作用，是让笼统的判断变成可以讨论的细节。</p>
+            <div class="card-meta">
+              <span>工作室笔记 · 2026</span>
+              <div class="card-actions">
+                <button class="icon-btn copy-btn">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="水珠凝结在表面的局部特写，折射出周围环境的形状" loading="lazy">
+          <div class="card-body">
+            <span class="tag warm">质感</span>
+            <h3>质感是光写出来的</h3>
+            <p>同一个物体，换一个光线角度，质感可以变得坚硬或柔软。拍局部特写时我们常说「先找光，再找焦点」，因为质感并不存在于物体内部，而是存在于光与表面的关系里。</p>
+            <div class="card-meta">
+              <span>工作室笔记 · 2026</span>
+              <div class="card-actions">
+                <button class="icon-btn copy-btn">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80" alt="办公桌面上键盘按键的局部特写，键面字符与纹理清晰" loading="lazy">
+          <div class="card-body">
+            <span class="tag">叙事</span>
+            <h3>细节承担信任</h3>
+            <p>在商业视觉里，局部特写往往是信任发生的地方。一句「做工扎实」远不如图片中那道均匀的焊缝有说服力。放大细节，本质上是在放大可信度。</p>
+            <div class="card-meta">
+              <span>工作室笔记 · 2026</span>
+              <div class="card-actions">
+                <button class="icon-btn copy-btn">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container" style="max-width:900px">
+      <div class="section-head">
+        <span class="kicker">Questions</span>
+        <h2 id="faq-title">常见问答：关于局部特写拍摄的疑问</h2>
+        <p>以下是咨询中出现频率较高的问题，覆盖器材、周期、交付与版权四个方面。点击展开查看回答。</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">拍一组局部特写大概需要多长时间？</button>
+        <div class="faq-a"><p>常规产品局部特写单组约 2–3 小时，包含试拍与布光；需要焦点堆栈或超微距的题材会延长到半天以上。建议一次预约安排 4–6 组，效率更高。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">手机能拍出合格的局部特写吗？</button>
+        <div class="faq-a"><p>可以，但受限明显。外接微距镜头配合稳定支撑，能满足社交平台尺寸的需求；若用于印刷或大图展示，仍建议使用微距镜头与可控布光。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">交付包含哪些文件格式？</button>
+        <div class="faq-a"><p>默认交付高分辨率 TIFF 与适用于网页的 JPG，并按需输出电商主图、详情页长图与印刷用 CMYK 版本。所有局部特写成片附拍摄说明与光线参数记录。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">成片的版权归属如何约定？</button>
+        <div class="faq-a"><p>客户获得约定范围内的商业使用权，工作室保留作品用于案例展示的权利。若需买断或排他使用，可在合同中单独约定，费用另议。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">可以到我们工厂或门店现场拍摄吗？</button>
+        <div class="faq-a"><p>可以。现场拍摄需要提前确认电源、空间与静场时间，我们会携带便携布光与稳定设备前往，局部特写对场地面积要求并不高，一张稳固的台面即可。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2 id="cta-title">把你想让人看清的局部，交给镜头</h2>
+          <p>告诉我们一件值得被放大的物品，或一处你反复端详的细节。工作室会给出拍摄方案、放大倍率建议与排期，通常一个工作日内回复。</p>
+        </div>
+        <div class="hero-actions" style="margin-top:0">
+          <button class="btn btn-primary" id="contactBtn">预约拍摄 →</button>
+          <button class="btn btn-ghost share-btn">分享本页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="dot" aria-hidden="true"></span>局部特写</div>
+        <p style="color:#a9c9bf;max-width:26em">专注微距摄影与细节视觉叙事。以局部特写记录产品的工艺、材质与时间痕迹，让细节成为可信的视觉语言。</p>
+      </div>
+      <div>
+        <h3>作品方向</h3>
+        <ul>
+          <li><a href="#shots">产品细节特写</a></li>
+          <li><a href="#shots">工艺质感记录</a></li>
+          <li><a href="#shots">自然微观影像</a></li>
+          <li><a href="#shots">艺术材质拍摄</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>工作室</h3>
+        <ul>
+          <li><a href="#craft">拍摄技法</a></li>
+          <li><a href="#process">协作流程</a></li>
+          <li><a href="#insight">观察笔记</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>邮箱：hello@jubutexie.studio</li>
+          <li>工作时间：周一至周六 10:00–19:00</li>
+          <li>拍摄预约：提前 3 个工作日</li>
+          <li><a href="#contact">填写拍摄需求</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 局部特写工作室 · 保留所有权利</span>
+      <span>微距摄影 · 细节叙事 · 视觉内容创作</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">预约局部特写拍摄</h3>
+    <p id="modalText">请将拍摄对象、希望呈现的细节与期望交付时间发送至 hello@jubutexie.studio，我们会在一个工作日内回复排期与方案。</p>
+    <button class="btn btn-primary" id="modalClose">我知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "局部特写工作室",
+  "description": "专注微距摄影与细节视觉叙事，提供产品局部特写拍摄、工艺质感呈现与商业视觉内容创作服务。",
+  "url": "https://jubutexie.studio",
+  "email": "hello@jubutexie.studio",
+  "foundingDate": "2016",
+  "areaServed": "CN",
+  "knowsAbout": ["局部特写","微距摄影","细节摄影","产品特写","质感拍摄"],
+  "makesOffer": [
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"产品局部特写拍摄"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"工艺质感记录摄影"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"自然微观题材拍摄"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navMobile = document.getElementById('navMobile');
+  navToggle.addEventListener('click', function(){
+    var open = navMobile.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
+  });
+  navMobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navMobile.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var liked = btn.classList.toggle('active-like');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      numEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      if(liked) showToast('已点赞，感谢喜欢这张局部特写');
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        showToast('链接：' + text);
+      }
+    });
+  });
+
+  /* ---------- 分享 ---------- */
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var data = {title: document.title, url: window.location.href};
+      if(navigator.share){
+        navigator.share(data).catch(function(){});
+      }else{
+        showToast('可复制地址栏链接分享给朋友');
+      }
+    });
+  });
+
+  /* ---------- 筛选 + 搜索 ---------- */
+  var chips = document.querySelectorAll('.filter-bar .chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#shotGrid .card'));
+  var searchInput = document.getElementById('shotSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.getAttribute('data-cat') === currentCat;
+      var title = (card.getAttribute('data-title') || '') + ' ' + card.textContent;
+      var kwOk = !kw || title.toLowerCase().indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 弹窗 ---------- */
+  var mask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var contactBtn = document.getElementById('contactBtn');
+  function openModal(){
+    mask.classList.add('open');
+    modalClose.focus();
+  }
+  function closeModal(){
+    mask.classList.remove('open');
+    contactBtn.focus();
+  }
+  contactBtn.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && mask.classList.contains('open')) closeModal();
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
